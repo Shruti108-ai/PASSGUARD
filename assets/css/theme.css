@@ -1,0 +1,100 @@
+
+/* =========================================
+   PASSGUARD — GLOBAL LIGHT / DARK THEME
+========================================= */
+
+:root {
+    color-scheme: light;
+
+    --pg-bg: var(--background-color);
+    --pg-surface: var(--secondary-background-color);
+    --pg-text: var(--text-color);
+    --pg-primary: var(--primary-color);
+
+    --pg-muted: color-mix(in srgb, var(--text-color) 65%, transparent);
+    --pg-border: color-mix(in srgb, var(--text-color) 15%, transparent);
+    --pg-hover: color-mix(in srgb, var(--primary-color) 9%, var(--secondary-background-color));
+}
+
+/* Main application background */
+
+html,
+body,
+[data-testid="stApp"],
+[data-testid="stAppViewContainer"],
+[data-testid="stMain"],
+[data-testid="stMainBlockContainer"] {
+    background-color: var(--pg-bg) !important;
+    color: var(--pg-text) !important;
+}
+
+/* Main content */
+
+[data-testid="stMainBlockContainer"] {
+    color: var(--pg-text) !important;
+}
+
+/* All standard text */
+
+p,
+span,
+label,
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+li {
+    color: var(--pg-text);
+}
+
+/* Sidebar */
+
+[data-testid="stSidebar"] {
+    background-color: var(--pg-surface) !important;
+    color: var(--pg-text) !important;
+}
+
+/* Navigation */
+
+[data-testid="stPageLink"] a {
+    color: var(--pg-text) !important;
+}
+
+/* Cards and panels */
+
+.pg-card,
+.pg-course,
+.pg-panel,
+.pg-metric,
+.metric-card,
+.feature-card,
+.activity-panel,
+.privacy-card {
+    background-color: var(--pg-surface) !important;
+    color: var(--pg-text) !important;
+    border-color: var(--pg-border) !important;
+}
+
+/* Inputs */
+
+input,
+textarea,
+[data-baseweb="select"] > div {
+    background-color: var(--pg-surface) !important;
+    color: var(--pg-text) !important;
+    border-color: var(--pg-border) !important;
+}
+
+/* Buttons */
+
+.stButton > button {
+    border-color: var(--pg-border);
+}
+
+/* Dividers */
+
+hr {
+    border-color: var(--pg-border) !important;
+}

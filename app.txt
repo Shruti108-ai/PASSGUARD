@@ -1,0 +1,373 @@
+
+import streamlit as st
+import auth_ui
+import base64
+import os
+
+# ==========================================
+# PAGE CONFIGURATION
+# ==========================================
+
+st.set_page_config(
+    page_title="PASSGUARD | Password Security",
+    page_icon="🔐",
+    layout="wide",
+    initial_sidebar_state="expanded"
+)
+
+# ==========================================
+# PASSGUARD GLOBAL BACKGROUND
+# ==========================================
+
+image_path = os.path.join(
+    os.path.dirname(__file__),
+    "assets",
+    "passguard-bg.jpg"
+)
+
+with open(image_path, "rb") as image_file:
+    background_image = base64.b64encode(
+        image_file.read()
+    ).decode()
+
+background_css = f"""
+<style>
+
+.stApp {{
+    background-image:
+        linear-gradient(
+            rgba(5, 10, 25, 0.78),
+            rgba(5, 10, 25, 0.88)
+        ),
+        url("data:image/jpeg;base64,{background_image}");
+
+    background-size: cover;
+    background-position: center center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+}}
+
+[data-testid="stAppViewContainer"],
+[data-testid="stMain"] {{
+    background: transparent !important;
+}}
+
+[data-testid="stHeader"] {{
+    background: transparent !important;
+}}
+
+</style>
+"""
+
+st.markdown(background_css, unsafe_allow_html=True)
+
+
+# ==========================================
+# PAGE CONFIGURATION
+# ==========================================
+
+st.set_page_config(
+    page_title="PASSGUARD | Password Security",
+    page_icon="🔐",
+    layout="wide",
+    initial_sidebar_state="expanded"
+)
+
+# ==========================================
+# PREMIUM GLOBAL THEME
+# ==========================================
+
+st.markdown("""
+<style>
+
+/* MAIN APPLICATION */
+
+.stApp {
+    background: #0B1120;
+    color: #E5EAF3;
+    font-family: 'Inter', 'Segoe UI', sans-serif;
+}
+
+[data-testid="stAppViewContainer"] {
+    background: #0B1120;
+}
+
+[data-testid="stMain"] {
+    background: #0B1120;
+}
+
+/* MAIN CONTENT */
+
+.block-container {
+    max-width: 1450px;
+    padding-top: 2.2rem;
+    padding-bottom: 3rem;
+}
+
+/* SIDEBAR */
+
+[data-testid="stSidebar"] {
+    background: #101827;
+    border-right: 1px solid #25334A;
+}
+
+[data-testid="stSidebar"] > div:first-child {
+    background: #101827;
+}
+
+/* SIDEBAR TEXT */
+
+[data-testid="stSidebar"] p,
+[data-testid="stSidebar"] span,
+[data-testid="stSidebar"] label {
+    color: #CBD5E1;
+}
+
+/* NAVIGATION */
+
+[data-testid="stSidebarNav"] {
+    padding-top: 1rem;
+}
+
+[data-testid="stSidebarNav"] a {
+    border-radius: 10px;
+    margin: 5px 8px;
+    transition: all 0.2s ease;
+}
+
+[data-testid="stSidebarNav"] a:hover {
+    background: #1E2D45;
+    color: #60A5FA;
+}
+
+/* HEADINGS */
+
+h1, h2, h3 {
+    color: #F8FAFC !important;
+    font-weight: 700 !important;
+    letter-spacing: -0.5px;
+}
+
+p {
+    color: #A8B5C8;
+}
+
+/* INPUT FIELDS */
+
+.stTextInput input,
+.stTextArea textarea,
+.stNumberInput input,
+.stSelectbox div[data-baseweb="select"] {
+    background: #172337 !important;
+    color: #F8FAFC !important;
+    border: 1px solid #34445E !important;
+    border-radius: 9px !important;
+}
+
+.stTextInput input:focus,
+.stTextArea textarea:focus {
+    border-color: #60A5FA !important;
+    box-shadow: 0 0 0 1px #60A5FA !important;
+}
+
+/* BUTTONS */
+
+.stButton button,
+.stDownloadButton button {
+    background: linear-gradient(
+        135deg,
+        #2563EB,
+        #4F46E5
+    );
+    color: white;
+    border: none;
+    border-radius: 9px;
+    padding: 0.55rem 1.2rem;
+    font-weight: 600;
+    transition: all 0.2s ease;
+}
+
+.stButton button:hover,
+.stDownloadButton button:hover {
+    background: linear-gradient(
+        135deg,
+        #3B82F6,
+        #6366F1
+    );
+    border: none;
+    transform: translateY(-1px);
+}
+
+/* CARDS */
+
+[data-testid="stMetric"] {
+    background: #142137;
+    border: 1px solid #293B57;
+    border-radius: 13px;
+    padding: 18px;
+}
+
+/* DIVIDERS */
+
+hr {
+    border-color: #25334A !important;
+}
+
+/* EXPANDERS */
+
+[data-testid="stExpander"] {
+    background: #142137;
+    border: 1px solid #293B57;
+    border-radius: 12px;
+}
+
+/* DATAFRAMES */
+
+[data-testid="stDataFrame"] {
+    border: 1px solid #293B57;
+    border-radius: 10px;
+}
+
+/* SCROLLBAR */
+
+::-webkit-scrollbar {
+    width: 7px;
+}
+
+::-webkit-scrollbar-track {
+    background: #0B1120;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #34445E;
+    border-radius: 10px;
+}
+
+/* ALERTS */
+
+[data-testid="stAlert"] {
+    border-radius: 10px;
+}
+
+/* FOOTER */
+
+footer {
+    visibility: hidden;
+}
+
+
+
+/* ==========================================
+   PASSGUARD — HORIZONTAL TOP NAVIGATION
+========================================== */
+
+[data-testid="stTopNav"] {
+    background: #07152B !important;
+    border-bottom: 1px solid #173B65 !important;
+}
+
+[data-testid="stTopNav"] [role="radiogroup"] {
+    display: flex !important;
+    flex-direction: row !important;
+    flex-wrap: wrap !important;
+    gap: 10px !important;
+}
+
+[data-testid="stTopNav"] button {
+    color: #CBDCF2 !important;
+    background: transparent !important;
+    border-radius: 9px !important;
+    font-weight: 600 !important;
+}
+
+[data-testid="stTopNav"] button:hover {
+    background: #102B4D !important;
+    color: #38BDF8 !important;
+}
+
+[data-testid="stTopNav"] button[aria-current="page"] {
+    background: #0755A5 !important;
+    color: #FFFFFF !important;
+}
+
+</style>
+""", unsafe_allow_html=True)
+
+
+# ==========================================
+# PAGE DEFINITIONS
+# ==========================================
+
+home_page = st.Page(
+    "pages/1_Home.py",
+    title="Home",
+    icon="🏠",
+    default=True
+)
+
+analyzer_page = st.Page(
+    "pages/2_Analyzer.py",
+    title="Analyzer",
+    icon="🛡️"
+)
+
+generator_page = st.Page(
+    "pages/3_Generator.py",
+    title="Generator",
+    icon="🔑"
+)
+
+reports_page = st.Page(
+    "pages/4_Reports.py",
+    title="Reports",
+    icon="📄"
+)
+
+about_page = st.Page(
+    "pages/5_About.py",
+    title="About",
+    icon="ℹ️"
+)
+
+ai_page = st.Page(
+    "pages/6_AI_Assistant.py",
+    title="AI Assistant",
+    icon="🤖"
+)
+
+vault_page = st.Page(
+    "pages/7_Vault.py",
+    title="Password Vault",
+    icon="🔐"
+)
+
+# ==========================================
+# HORIZONTAL TOP NAVIGATION
+# ==========================================
+
+navigation = st.navigation(
+    [
+        home_page,
+        analyzer_page,
+        generator_page,
+        reports_page,
+        about_page,
+        ai_page,
+        vault_page
+    ],
+    position="top"
+)
+
+
+
+# ==========================================
+# MASTER PASSWORD AUTHENTICATION
+# ==========================================
+
+if not auth_ui.render_auth_screen():
+    st.stop()
+
+# ==========================================
+# RUN SELECTED PAGE
+# ==========================================
+navigation.run()

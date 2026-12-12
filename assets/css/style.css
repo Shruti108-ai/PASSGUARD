@@ -1,0 +1,231 @@
+
+/* ==========================================================
+   PASSGUARD — PROFESSIONAL LEARNING PLATFORM DESIGN
+   Coursera-inspired visual language
+========================================================== */
+
+/* GLOBAL LAYOUT */
+
+.block-container {
+    max-width: 1380px;
+    padding-top: 2.2rem;
+    padding-bottom: 3rem;
+}
+
+.stApp {
+    font-family: "Inter", "Segoe UI", sans-serif;
+}
+
+h1, h2, h3, h4 {
+    letter-spacing: -0.5px;
+}
+
+/* SIDEBAR */
+
+[data-testid="stSidebar"] {
+    border-right: 1px solid var(--pg-border);
+}
+
+[data-testid="stSidebar"] [data-testid="stSidebarContent"] {
+    padding: 1.2rem 0.9rem;
+}
+
+/* HERO SECTION */
+
+.cyber-hero {
+    padding: 42px;
+    border: 1px solid var(--pg-border);
+    border-radius: 16px;
+    margin-bottom: 34px;
+    background: var(--pg-surface) !important;
+    box-shadow: var(--pg-shadow);
+}
+
+.cyber-tag {
+    display: inline-block;
+    color: var(--pg-accent);
+    background: color-mix(in srgb, var(--pg-accent) 10%, transparent);
+    padding: 7px 12px;
+    border-radius: 5px;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    margin-bottom: 18px;
+}
+
+.cyber-hero-title {
+    font-size: 42px;
+    line-height: 1.2;
+    font-weight: 750;
+    margin: 0 0 15px;
+    color: var(--pg-text);
+}
+
+.cyber-hero-description {
+    font-size: 15px;
+    line-height: 1.8;
+    max-width: 720px;
+    color: var(--pg-muted);
+}
+
+/* SECTION HEADINGS */
+
+.section-label {
+    color: var(--pg-accent);
+    font-size: 11px;
+    font-weight: 750;
+    letter-spacing: 1.3px;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+}
+
+.section-heading {
+    font-size: 27px;
+    font-weight: 750;
+    margin: 0 0 8px;
+    color: var(--pg-text);
+}
+
+.section-description {
+    color: var(--pg-muted);
+    font-size: 14px;
+    line-height: 1.7;
+    margin-bottom: 22px;
+}
+
+/* METRIC CARDS */
+
+.metric-card {
+    background: var(--pg-surface);
+    border: 1px solid var(--pg-border);
+    border-radius: 12px;
+    padding: 23px;
+    min-height: 125px;
+    box-shadow: var(--pg-shadow);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.metric-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 9px 24px rgba(15, 35, 60, 0.11);
+}
+
+.metric-value {
+    font-size: 29px;
+    font-weight: 750;
+    color: var(--pg-text);
+    margin-bottom: 7px;
+}
+
+.metric-label {
+    font-size: 13px;
+    color: var(--pg-muted);
+}
+
+/* FEATURE CARDS */
+
+.feature-card {
+    height: 100%;
+    min-height: 245px;
+    padding: 25px;
+    border: 1px solid var(--pg-border);
+    border-radius: 12px;
+    background: var(--pg-surface);
+    box-shadow: var(--pg-shadow);
+    transition: transform 0.2s ease, border-color 0.2s ease;
+}
+
+.feature-card:hover {
+    transform: translateY(-4px);
+    border-color: var(--pg-accent);
+}
+
+.feature-icon {
+    width: 48px;
+    height: 48px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: color-mix(in srgb, var(--pg-accent) 10%, transparent);
+    border-radius: 10px;
+    font-size: 23px;
+    margin-bottom: 19px;
+}
+
+.feature-title {
+    font-size: 19px;
+    font-weight: 750;
+    color: var(--pg-text);
+    margin-bottom: 10px;
+}
+
+.feature-description {
+    font-size: 13px;
+    line-height: 1.7;
+    color: var(--pg-muted);
+}
+
+/* ACTIVITY PANEL */
+
+.activity-panel,
+.privacy-card {
+    padding: 27px;
+    border: 1px solid var(--pg-border);
+    border-radius: 12px;
+    background: var(--pg-surface);
+    box-shadow: var(--pg-shadow);
+}
+
+.activity-card {
+    padding: 14px 16px;
+    margin-bottom: 10px;
+    border: 1px solid var(--pg-border);
+    border-radius: 9px;
+    background: var(--pg-surface-alt);
+}
+
+/* BUTTONS */
+
+.stButton > button {
+    min-height: 42px;
+    border-radius: 7px;
+    font-weight: 650;
+    transition: all 0.2s ease;
+}
+
+.stButton > button:hover {
+    border-color: var(--pg-accent);
+}
+
+/* DIVIDERS */
+
+hr {
+    border-color: var(--pg-border);
+    margin-top: 28px;
+    margin-bottom: 28px;
+}
+
+/* FOOTER */
+
+.cyber-footer {
+    text-align: center;
+    padding: 24px 10px;
+    color: var(--pg-muted);
+    font-size: 12px;
+    border-top: 1px solid var(--pg-border);
+    margin-top: 35px;
+}
+
+/* STREAMLIT ELEMENTS */
+
+[data-testid="stMetric"] {
+    background: var(--pg-surface);
+    padding: 16px;
+    border: 1px solid var(--pg-border);
+    border-radius: 10px;
+}
+
+[data-testid="stExpander"] {
+    border-color: var(--pg-border);
+    border-radius: 10px;
+}

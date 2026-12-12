@@ -1,0 +1,126 @@
+
+/* ==========================================================
+   PASSGUARD — RESPONSIVE LEARNING PLATFORM
+========================================================== */
+
+/* LARGE DESKTOP */
+
+@media screen and (min-width: 1200px) {
+    .block-container {
+        max-width: 1380px;
+        padding-left: 3rem;
+        padding-right: 3rem;
+    }
+
+    .cyber-hero {
+        padding: 48px;
+    }
+}
+
+/* LAPTOP */
+
+@media screen and (max-width: 1199px) {
+    .block-container {
+        padding-left: 2rem;
+        padding-right: 2rem;
+    }
+
+    .cyber-hero-title {
+        font-size: 36px;
+    }
+
+    .feature-card {
+        padding: 21px;
+    }
+}
+
+/* TABLET */
+
+@media screen and (max-width: 768px) {
+    .block-container {
+        padding: 1.4rem 1rem 2rem;
+    }
+
+    .cyber-hero {
+        padding: 28px;
+    }
+
+    .cyber-hero-title {
+        font-size: 30px;
+    }
+
+    .section-heading {
+        font-size: 23px;
+    }
+
+    .metric-card {
+        padding: 18px;
+        min-height: 105px;
+    }
+
+    .metric-value {
+        font-size: 24px;
+    }
+
+    .feature-card {
+        min-height: 210px;
+        padding: 20px;
+    }
+
+    .activity-panel,
+    .privacy-card {
+        padding: 20px;
+    }
+}
+
+/* MOBILE */
+
+@media screen and (max-width: 480px) {
+    .block-container {
+        padding: 1rem 0.7rem 1.5rem;
+    }
+
+    .cyber-hero {
+        padding: 22px 18px;
+        border-radius: 10px;
+    }
+
+    .cyber-hero-title {
+        font-size: 25px;
+    }
+
+    .cyber-hero-description {
+        font-size: 13px;
+    }
+
+    .section-heading {
+        font-size: 20px;
+    }
+
+    .metric-card {
+        padding: 15px;
+        min-height: 90px;
+    }
+
+    .metric-value {
+        font-size: 21px;
+    }
+
+    .feature-card {
+        min-height: auto;
+        padding: 18px;
+    }
+
+    .feature-title {
+        font-size: 17px;
+    }
+
+    .activity-panel,
+    .privacy-card {
+        padding: 16px;
+    }
+
+    .cyber-footer {
+        font-size: 10px;
+    }
+}

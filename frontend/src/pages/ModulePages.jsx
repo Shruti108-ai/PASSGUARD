@@ -4,7 +4,8 @@ import { jsPDF } from "jspdf";
 
 const API_BASE_URL =
   import.meta.env.VITE_API_BASE_URL ||
-  `http://${window.location.hostname}:8001`;
+  "https://passguard-api-np77.onrender.com";
+   
 // ==========================================
 // SHARED MODULE LAYOUT
 // ==========================================

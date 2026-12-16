@@ -2,7 +2,9 @@
 import React, { useEffect, useState } from "react";
 import { jsPDF } from "jspdf";
 
-const API_BASE_URL = `http://${window.location.hostname}:8001`;
+const API_BASE_URL =
+  import.meta.env.VITE_API_BASE_URL ||
+  `http://${window.location.hostname}:8001`;
 // ==========================================
 // SHARED MODULE LAYOUT
 // ==========================================

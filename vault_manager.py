@@ -10,10 +10,10 @@ from vault_crypto import encrypt_data, decrypt_data
 # ==========================================================
 # VAULT CONFIGURATION
 # ==========================================================
-
-VAULT_DIR = Path("vault_data")
+VAULT_DIR = Path(os.getenv("PASSGUARD_DATA_DIR", "vault_data"))
 VAULT_FILE = VAULT_DIR / "vault.json"
 VAULT_META_FILE = VAULT_DIR / "vault_meta.json"
+   
 
 
 # ==========================================================

@@ -340,7 +340,8 @@ export function Generator() {
 
     try {
       const response = await fetch(
-        "${API_BASE_URL}/api/generate-password",
+        `${API_BASE_URL}/api/generate-password`,
+   
         {
           method: "POST",
           headers: {
